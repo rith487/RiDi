@@ -13,52 +13,82 @@ body {
     font-family: 'Segoe UI', sans-serif;
     text-align: center;
     overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-h1 { color: white; }
+h1 { 
+    color: white; 
+    margin-top: 20px;
+}
 
 /* Slideshow */
 .slideshow {
     position: relative;
     width: 90%;
+    max-width: 420px;
     height: 55vh;
     margin: 20px auto;
     border-radius: 20px;
     overflow: hidden;
 }
 
+/* Images */
 .slideshow img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     position: absolute;
+    top: 0;
+    left: 0;
     opacity: 0;
-    transition: opacity 1.5s ease;
+    transform: scale(1);
+    transition: opacity 1.5s ease, transform 6s ease;
 }
 
-.slideshow img.active { opacity: 1; }
+.slideshow img.active {
+    opacity: 1;
+    transform: scale(1.1); /* Smooth zoom */
+}
 
 /* Typing text */
 #letter {
     width: 90%;
+    max-width: 500px;
     margin: 20px auto;
     color: white;
     font-size: 18px;
     min-height: 60px;
 }
 
-/* Final message */
-#finalMsg {
+/* Final Love Letter Text Box */
+#finalBox {
     display: none;
-    font-size: 40px;
-    color: white;
-    margin-top: 30vh;
-    animation: fade 2s ease forwards;
+    width: 90%;
+    max-width: 550px;
+    background: rgba(255,255,255,0.9);
+    color: #ff2e63;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 0 25px rgba(255,0,100,0.4);
+    line-height: 1.6;
+
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.5s ease;
 }
 
-@keyframes fade {
-    from {opacity:0;}
-    to {opacity:1;}
+#finalBox.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .slideshow { height: 50vh; }
+    #letter { font-size: 16px; }
 }
 
 </style>
@@ -82,44 +112,75 @@ h1 { color: white; }
 
 <div id="letter"></div>
 
-<div id="finalMsg">My Diuuh,
+<!-- Final Love Letter Text Box -->
+<div id="finalBox">
 
-It honestly feels crazy how it’s already been more than four months of us being together. Time with you doesn’t feel like time passing… it feels like moments turning into memories I never want to forget.
+<b>My Diuuh,</b><br><br>
 
-I just want you to know how grateful I am to have you in my life. You came into my world and brought a kind of comfort and warmth that I didn’t even realize I needed. You’ve stood by me, especially during my bad days, and that means more to me than I can ever properly explain. Not everyone stays when things get hard, but you did… and that’s something I’ll always cherish.
+It honestly feels crazy how it’s already been more than four months of us being together. Time with you doesn’t feel like time passing… it feels like moments turning into memories I never want to forget.<br><br>
 
-Relationships aren’t always perfect, and I know we still have things to work on. But what matters to me is that we’re willing to try, to grow, and to fight for what we have. I don’t want something temporary with you — I want something strong, something that lasts, something we build together step by step.
+I just want you to know how grateful I am to have you in my life. You came into my world and brought a kind of comfort and warmth that I didn’t even realize I needed. You’ve stood by me, especially during my bad days, and that means more to me than I can ever properly explain.<br><br>
 
-You make my days lighter, my thoughts calmer, and my life happier just by being in it. Your presence alone gives me strength in ways you probably don’t even realize. Thank you for loving me, supporting me, and being patient with me.
+Relationships aren’t always perfect, and I know we still have things to work on. But what matters to me is that we’re willing to try, to grow, and to fight for what we have.<br><br>
 
-I promise I’ll keep putting effort into us, keep learning, keep growing, and keep choosing you. Because having you in my life is something I never want to take for granted.
+You make my days lighter, my thoughts calmer, and my life happier just by being in it. Thank you for loving me, supporting me, and being patient with me.<br><br>
 
-❤️I love youuh ❤️</div>
+❤️ I love youuh ❤️
+
+</div>
 
 <!-- Background Music -->
-<audio autoplay loop>
-    <source src="Until i found you.mp3" type="audio/mp3">
+<audio id="bgMusic" loop>
+    <source src="Until i found you" type="audio/mp3">
 </audio>
 
 <script>
 
-/* Slideshow */
-let slides=document.querySelectorAll(".slideshow img");
-let index=0;
+/* MUSIC FADE IN */
+const music = document.getElementById("bgMusic");
+music.volume = 0;
 
-let slideshow=setInterval(()=>{
+music.play().catch(()=>{});
+
+let volume = 0;
+let fadeMusic = setInterval(()=>{
+    if(volume < 0.8){
+        volume += 0.02;
+        music.volume = volume;
+    } else {
+        clearInterval(fadeMusic);
+    }
+},200);
+
+
+/* Slideshow */
+let slides = document.querySelectorAll(".slideshow img");
+let index = 0;
+
+let slideshow = setInterval(()=>{
+
     slides[index].classList.remove("active");
     index++;
 
-    if(index===slides.length){
+    if(index === slides.length){
+
         clearInterval(slideshow);
+
         document.querySelector(".slideshow").style.display="none";
         document.getElementById("letter").style.display="none";
-        document.getElementById("finalMsg").style.display="block";
+
+        let box = document.getElementById("finalBox");
+        box.style.display="block";
+
+        setTimeout(()=>{
+            box.classList.add("show");
+        },200);
+
         return;
     }
 
     slides[index].classList.add("active");
+
 },3000);
 
 
@@ -129,14 +190,16 @@ You turned ordinary days into memories.
 Every smile of yours feels like home.
 And honestly... I Really Love You. ❤️`;
 
-let i=0;
+let i = 0;
+
 function typeWriter(){
-    if(i<text.length){
-        document.getElementById("letter").innerHTML+=text.charAt(i);
+    if(i < text.length){
+        document.getElementById("letter").innerHTML += text.charAt(i);
         i++;
-        setTimeout(typeWriter,40);
+        setTimeout(typeWriter, 40);
     }
 }
+
 typeWriter();
 
 </script>
