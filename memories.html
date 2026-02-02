@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiDi US❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    background: pink;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 { color: white; }
+
+/* Slideshow */
+.slideshow {
+    position: relative;
+    width: 90%;
+    height: 55vh;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.slideshow img.active { opacity: 1; }
+
+/* Typing text */
+#letter {
+    width: 90%;
+    margin: 20px auto;
+    color: white;
+    font-size: 18px;
+    min-height: 60px;
+}
+
+/* Final message */
+#finalMsg {
+    display: none;
+    font-size: 40px;
+    color: white;
+    margin-top: 30vh;
+    animation: fade 2s ease forwards;
+}
+
+@keyframes fade {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Every Moment With You Is Special ❤️</h1>
+
+<div class="slideshow">
+    <img src="pic1.jpg" class="active">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+    <img src="pic6.jpg">
+    <img src="pic7.jpg">
+    <img src="pic8.jpg">
+    <img src="pic9.jpg">
+</div>
+
+<div id="letter"></div>
+
+<div id="finalMsg">My Diuuh,
+
+It honestly feels crazy how it’s already been more than four months of us being together. Time with you doesn’t feel like time passing… it feels like moments turning into memories I never want to forget.
+
+I just want you to know how grateful I am to have you in my life. You came into my world and brought a kind of comfort and warmth that I didn’t even realize I needed. You’ve stood by me, especially during my bad days, and that means more to me than I can ever properly explain. Not everyone stays when things get hard, but you did… and that’s something I’ll always cherish.
+
+Relationships aren’t always perfect, and I know we still have things to work on. But what matters to me is that we’re willing to try, to grow, and to fight for what we have. I don’t want something temporary with you — I want something strong, something that lasts, something we build together step by step.
+
+You make my days lighter, my thoughts calmer, and my life happier just by being in it. Your presence alone gives me strength in ways you probably don’t even realize. Thank you for loving me, supporting me, and being patient with me.
+
+I promise I’ll keep putting effort into us, keep learning, keep growing, and keep choosing you. Because having you in my life is something I never want to take for granted.
+
+❤️I love youuh ❤️</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="Until i found you.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* Slideshow */
+let slides=document.querySelectorAll(".slideshow img");
+let index=0;
+
+let slideshow=setInterval(()=>{
+    slides[index].classList.remove("active");
+    index++;
+
+    if(index===slides.length){
+        clearInterval(slideshow);
+        document.querySelector(".slideshow").style.display="none";
+        document.getElementById("letter").style.display="none";
+        document.getElementById("finalMsg").style.display="block";
+        return;
+    }
+
+    slides[index].classList.add("active");
+},3000);
+
+
+/* Typing Love Letter */
+const text = `From the first moment, you made everything feel different...
+You turned ordinary days into memories.
+Every smile of yours feels like home.
+And honestly... I Really Love You. ❤️`;
+
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("letter").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    }
+}
+typeWriter();
+
+</script>
+</body>
+</html>

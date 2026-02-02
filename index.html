@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Diaahh Will You Be My Valentine ❤️</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: pink;
+}
+
+/* Text Box */
+.textbox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.4);
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -40%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.textbox h1 { color: #ff2e63; }
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#yesBtn { background: #ff2e63; color: white; }
+#noBtn { background: #555; color: white; position: relative; }
+
+/* Floating emojis */
+.emoji {
+    position: absolute;
+    font-size: 20px;
+    animation: floatEmoji 6s linear infinite;
+}
+
+@keyframes floatEmoji {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Fireworks Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="textbox">
+    <h1>Will You Be My Valentine cutuu? ❤️</h1>
+
+    <p>
+        Diuu, Being around you makes everything feel brighter...
+        So will you be my Valentine? ❤️
+    </p>
+
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
+</div>
+
+<script>
+
+/* Floating Emojis */
+const emojis = ["❤️","💖","✨","💕","🌸"];
+
+function createEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+
+    emoji.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 6000);
+}
+setInterval(createEmoji, 400);
+
+
+/* NO Button Escape */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+});
+
+
+/* Fireworks Animation */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework() {
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: canvas.width/2,
+            y: canvas.height/2,
+            dx: (Math.random() - 0.5) * 8,
+            dy: (Math.random() - 0.5) * 8,
+            life: 100
+        });
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+        ctx.fillStyle="white";
+        ctx.fillRect(p.x,p.y,2,2);
+
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+
+        if(p.life<=0) particles.splice(i,1);
+    });
+
+    requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+
+/* YES Button */
+document.getElementById("yesBtn").onclick = () => {
+
+    createFirework();
+
+    setTimeout(()=>{
+        window.location.href="memories.html";
+    },2500);
+};
+
+</script>
+</body>
+</html>
